@@ -9,6 +9,7 @@ const root = dirname(fileURLToPath(import.meta.url));
  * The scan runs entirely in the browser. A strict CSP makes the promise
  * checkable: the page can only connect to Supabase hosts, loads no third-party
  * scripts, and runs no analytics. Injected at build time only so dev HMR works.
+ * No frame-ancestors: browsers ignore it in a meta tag, it needs a header.
  */
 const CSP = [
   "default-src 'self'",
@@ -18,7 +19,6 @@ const CSP = [
   "img-src 'self' data:",
   "base-uri 'none'",
   "form-action 'none'",
-  "frame-ancestors 'none'",
 ].join("; ");
 
 function cspOnBuild(): Plugin {

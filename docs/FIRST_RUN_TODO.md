@@ -1,11 +1,11 @@
-# First real run: open items
+# First real run: items found (all closed 2026-12-29)
 
 Found on 2026-11-29 by scanning a hosted project we own with its legacy anon
 key (CLI and MCP). Fixed already: table discovery without the OpenAPI spec
 (182b402), the anon expiry HIGH (2bef71f), the MCP target bound to
 `SUPABASE_SCAN_URL` and no redirects (f4ac2eb), docs (839bfd1).
 
-## Still open
+## Items
 
 - [x] **Column and value rules are unused.** Done 2026-11-29: column names
       come from the OpenAPI spec when it is open, and sensitive ones on a
@@ -33,12 +33,12 @@ key (CLI and MCP). Fixed already: table discovery without the OpenAPI spec
       `redirect: "error"` a 301 (an `http://` URL, a custom domain) shows as
       "fetch failed" / "Failed to fetch". Say that a redirect was refused and
       to use the final `https://` URL.
-- [ ] **Web: `frame-ancestors` in a meta CSP is ignored** by browsers. Send it
-      as a header from the host (or `X-Frame-Options: DENY`) if clickjacking
-      matters for the scan page. GitHub Pages cannot set custom headers, so
-      this needs a host that can (Cloudflare Pages `_headers`, Netlify,
-      Vercel) or a proxy in front. Low risk today: the page holds no session
-      and a framed page cannot read what the user types. (2026-11-29: the
+- [x] **Web: `frame-ancestors` in a meta CSP is ignored** by browsers. Risk
+      accepted 2026-12-29 and the directive removed, since it did nothing. The
+      page holds no session, and a site that frames it cannot read what the
+      user types. GitHub Pages cannot set custom headers: if the web app ever
+      moves to a host that can (Cloudflare Pages `_headers`, Netlify, Vercel),
+      send `frame-ancestors 'none'` as a header there. (2026-11-29: the
       meta CSP now sits right after the charset, before any script tag.)
 - [x] **Spike, browser side.** Done 2026-11-29 from the web page against two
       owned projects: no CORS block on REST, auth settings, storage list, or
