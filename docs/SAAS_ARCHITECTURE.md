@@ -131,10 +131,13 @@ Build later, in this order. Never store a full-access key.
   - [x] 0.4.0 published by hand on 2026-11-30 (`supabase-scan`, `supabase-scan-mcp`), tag `v0.4.0`.
         The account uses passkey 2FA (no OTP code): `npm publish` needs a TTY to print the
         browser auth link, so run it in a real terminal (or under `script -q /dev/null`).
-  - [ ] On npmjs.com, add this repo + `publish-npm.yml` as trusted publisher on both packages
-        (package Settings > Trusted publishing). Later releases: bump, then push a `v<version>` tag.
-  - [ ] Optional, waiting on the owner: an npm version badge in the README, and repo topics
-        `rls`, `row-level-security`, `mcp-server`.
+  - [x] On npmjs.com, add this repo + `publish-npm.yml` as trusted publisher on both packages
+        (package Settings > Trusted publishing). Done by the owner, 2026-12-29. Later releases:
+        bump, then push a `v<version>` tag (a push to main publishes nothing).
+  - [x] npm version badges in the README, and repo topics `rls`, `row-level-security`,
+        `mcp-server`. Done 2026-12-29.
+  - [ ] Next release: check that the workflow really publishes. The `v0.4.0` run skipped both
+        packages (already on npm), so trusted publishing has not been exercised yet.
 
 **Thinnest proving slice:** steps 3–6 with only key analysis + one table check, running in both CLI
 and browser from the same core. If that works, the whole shape is proven.

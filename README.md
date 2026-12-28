@@ -1,5 +1,8 @@
 # Supabase Security Scanner
 
+[![supabase-scan on npm](https://img.shields.io/npm/v/supabase-scan?label=supabase-scan)](https://www.npmjs.com/package/supabase-scan)
+[![supabase-scan-mcp on npm](https://img.shields.io/npm/v/supabase-scan-mcp?label=supabase-scan-mcp)](https://www.npmjs.com/package/supabase-scan-mcp)
+
 Scan a Supabase project you own for exposed keys, missing RLS, and data
 exposure. One detection engine, three surfaces: a CLI, a browser app, and an
 MCP server.
