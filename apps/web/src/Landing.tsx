@@ -114,7 +114,8 @@ export function Landing() {
         <a href={REPO} target="_blank" rel="noreferrer">
           Source
         </a>{" "}
-        · <a href="privacy.html">Privacy & Terms</a>
+        · <a href="privacy.html">Privacy & Terms</a> · Made by{" "}
+        <a href="https://chungxon.dev/">Chung Xon</a>
       </footer>
     </main>
   );
